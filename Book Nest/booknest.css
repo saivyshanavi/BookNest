@@ -1,0 +1,262 @@
+@import url('https://fonts.googleapis.com/css2?family=Bree+Serif&family=Caveat:wght@400;700&family=Lobster&family=Monoton&family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display+SC:ital,wght@0,400;0,700;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Roboto:ital,wght@0,400;0,700;1,400;1,700&family=Source+Sans+Pro:ital,wght@0,400;0,700;1,700&family=Work+Sans:ital,wght@0,400;0,700;1,700&display=swap');
+:root {
+  --bg: #faf4ea;
+  --panel: #f2e7d8;
+  --wood: #6b4f3f;
+  --ink: #3b2a22;
+  --accent: #c9a66b;
+  --accent-2: #e6c690;
+  --shadow: 0 6px 20px rgba(41, 27, 20, 0.15);
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --sidebar-w: 260px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* App layout */
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+nav[aria-label="Primary"] {
+  background: linear-gradient(180deg, var(--wood), #5a3d2f);
+  color: white;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+nav h1 {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+nav li {
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+}
+nav li:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Main content */
+main {
+  padding: 1.25rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* Hero banner */
+header.hero {
+  background: var(--panel);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1rem;
+  align-items: center;
+}
+.hero-text h2 {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+   font-family: 'Roboto';
+  font-weight:800;
+}
+.hero-text p {
+  font-size: 1rem;
+  color: #5c4a3f;
+ 
+}
+.hero-art {
+  border-radius: var(--radius-lg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.hero-art img {
+  width: 95%;
+  height: 95%;
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+}
+
+/* Books Grid */ 
+
+section .books-main-heading {
+     padding-bottom: 20px;
+     font-size: 25px;
+     padding-left:15px;
+}
+
+
+/* Book cards */
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.card {
+  background: var(--panel);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.cover {
+  aspect-ratio: 3/4;
+  background: #e9d8c5;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  background: white;
+}
+.card-content {
+  padding: 1rem 1rem 1rem;
+  flex-grow: 1;
+}
+.card-content h4 {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+.card-content p {
+  font-size: 0.9rem;
+  color: #5a4a3e;
+}
+.genre {
+  font-size: 0.75rem;
+  background: var(--accent-2);
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+
+/* Hover rating popup */
+.rating-popup {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%) translateY(110%);
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.card:hover .rating-popup {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Recommendations row */
+.reco-row {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+.reco-row .card {
+  flex: 0 0 auto;
+  width: 160px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; }
+  header.hero { grid-template-columns: 1fr; text-align: center; }
+}
+
+
+
+
+/* Mobile styles */
+@media (max-width: 860px) {
+  nav {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .menu {
+    display: none;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  nav.active .menu {
+    display: flex;
+  }
+}
+
+/* --- Mobile view--- */
+@media (max-width: 860px) {
+  .app {
+    grid-template-columns: 1fr;  /* sidebar moves on top */
+  }
+
+  nav {
+    height: auto;
+    position: relative;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  header.hero {
+    grid-template-columns: 1fr; /* stack hero */
+  }
+
+  .books-grid {
+    grid-template-columns: 1fr; /* cards vertical */
+  }
+
+  /* Recommended Reads adjustments */
+.reco-row {
+  display: flex;
+  justify-content: center;   /* centers the cards */
+  gap: 1.5rem;
+  flex-wrap: wrap;           /* allows wrapping on smaller screens */
+  padding-bottom: 1rem;
+}
+
+.reco-row article {
+  flex: 0 0 auto;
+  width: 220px;              /* increased card width */
+  max-width: 100%;
+}
+
+}
